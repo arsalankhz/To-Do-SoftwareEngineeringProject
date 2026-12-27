@@ -164,6 +164,33 @@
             line-height: 2;
         }
 
+        /* Priority select */
+        .form-select {
+            display: block;
+            width: 100%;
+            border: 1px solid #383838;
+            background: #222;
+            border-radius: 7px;
+            padding: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 13px;
+            color: #fff;
+            outline: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .form-select:focus {
+            background: #292929;
+            border-color: #aaa;
+            box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+        }
+
+        .form-select option {
+            background: #222;
+            color: #fff;
+        }
+
         .field-hint {
             color: #777;
             font-size: 11px;
@@ -365,6 +392,26 @@
 
                 </div>
 
+                <div class="form-group">
+
+                    <label for="{{ form.priority.id_for_label }}">
+                        اولویت وظیفه
+                    </label>
+
+                    {{ form.priority }}
+
+                    <div class="field-hint">
+                        میزان اهمیت این وظیفه را انتخاب کنید. مقدار پیش‌فرض متوسط است.
+                    </div>
+
+                    {% for error in form.priority.errors %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
                 <div class="form-actions">
 
                     <button type="submit" class="submit-btn">
@@ -391,4 +438,3 @@
 
 </body>
 </html>
-
