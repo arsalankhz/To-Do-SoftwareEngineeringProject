@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایش وظیفه</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .form-card {
+            background: #171717;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #202020;
+            color: #fff;
+            border-right: 3px solid #fff;
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .field {
+            margin-bottom: 24px;
+        }
+
+        .field label {
+            display: block;
+            color: #eee;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #f0a0a0;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #101010;
+            border: 1px solid #383838;
+            border-radius: 7px;
+            color: #fff;
+            padding: 13px 15px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-control:focus {
+            border-color: #aaa;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .06);
+        }
+
+        input.form-control {
+            height: 48px;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 2;
+        }
+
+        .form-control::placeholder {
+            color: #666;
+        }
+
+        .help-text {
+            color: #777;
+            font-size: 11px;
+            margin-top: 8px;
+            line-height: 1.8;
+        }
+
+        .error-message {
+            background: #292929;
+            color: #fff;
+            border-right: 3px solid #aaa;
+            padding: 10px 12px;
+            font-size: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 45px;
+            padding: 11px 22px;
+            border: 0;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn {
+            background: #fff;
+            color: #111;
+        }
+
+        .submit-btn:hover {
+            background: #ccc;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: #292929;
+            color: #ddd;
+            border: 1px solid #3a3a3a;
+        }
+
+        .cancel-btn:hover {
+            background: #383838;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 16px;
+            }
+
+            .form-card {
+                padding: 22px 18px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>ویرایش وظیفه</h1>
+            <p>عنوان یا توضیحات وظیفه را تغییر دهید و تغییرات را ذخیره کنید.</p>
+        </header>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="form-card">
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                {% for error in form.description.errors %}
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+                <div class="field">
+                    <label for="{{ form.title.id_for_label }}">
+                        عنوان وظیفه <span class="required">*</span>
+                    </label>
+                    {{ form.title }}
+                    {% for error in form.title.errors %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                    <p class="help-text">عنوان باید معتبر و حداقل ۳ کاراکتر باشد.</p>
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.description.id_for_label }}">توضیحات</label>
+                    {{ form.description }}
+                    {% for error in form.description.errors %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                    <p class="help-text">در صورت نیاز، جزئیات بیشتری درباره وظیفه وارد کنید.</p>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn submit-btn">ذخیره تغییرات</button>
+                    <a href="{% url 'to_do:list' %}" class="btn cancel-btn">انصراف</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

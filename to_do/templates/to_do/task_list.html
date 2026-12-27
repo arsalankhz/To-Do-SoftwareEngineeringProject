@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فهرست وظایف</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .add-btn {
+            background: #fff;
+            color: #111;
+            padding: 13px 23px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .add-btn:hover {
+            background: #ccc;
+            transform: translateY(-3px);
+        }
+
+        /* Welcome */
+
+        .welcome {
+            background: #171717;
+            border: 1px solid #303030;
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .welcome p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* Messages */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #202020;
+            color: #fff;
+            border-right: 3px solid #fff;
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        /* Tasks */
+
+        .tasks-section {
+            background: #171717;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .task-label {
+            background: #292929;
+            color: #ccc;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        thead {
+            background: #222;
+        }
+
+        th {
+            text-align: right;
+            padding: 17px 14px;
+            color: #bbb;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 20px 14px;
+            border-bottom: 1px solid #303030;
+            font-size: 13px;
+            color: #ddd;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #202020;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Title */
+
+        .task-title {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .completed-title {
+            text-decoration: line-through;
+            color: #777;
+        }
+
+        .description {
+            color: #aaa;
+            line-height: 1.9;
+            max-width: 250px;
+        }
+
+        /* Status */
+
+        .status-form {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+        }
+
+        .status-checkbox {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #777;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .status-checkbox:checked {
+            background: #fff;
+            border-color: #fff;
+        }
+
+        .status-checkbox:checked::after {
+            content: "✓";
+            color: #111;
+            position: absolute;
+            top: -2px;
+            left: 2px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-text {
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .pending {
+            background: #333;
+            color: #ddd;
+        }
+
+        .completed {
+            background: #fff;
+            color: #111;
+        }
+
+        /* Dates */
+
+        .date {
+            color: #aaa;
+            font-size: 11px;
+            white-space: nowrap;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .empty-date {
+            color: #666;
+        }
+
+        /* Actions */
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 11px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .edit-btn {
+            background: #fff;
+            color: #111;
+            border: 1px solid #fff;
+        }
+
+        .edit-btn:hover {
+            background: #ccc;
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: #ddd;
+            border: 1px solid #555;
+        }
+
+        .delete-btn:hover {
+            background: #333;
+            border-color: #999;
+            color: #fff;
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 15px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .empty-btn {
+            display: inline-block;
+            background: #fff;
+            color: #111;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .empty-btn:hover {
+            background: #ccc;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .add-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .tasks-section {
+                padding: 18px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <h1>فهرست وظایف</h1>
+            <p>کارهای خود را ساده‌تر مدیریت کنید.</p>
+        </div>
+
+        <a href="{% url 'to_do:create' %}" class="add-btn">
+            + ثبت وظیفه جدید
+        </a>
+    </header>
+
+    <div class="welcome">
+        <h2>به فضای مدیریت وظایف خوش آمدید.</h2>
+        <p>
+            وظایف خود را ثبت کنید، پیشرفت خود را دنبال کنید
+            و کارهای روزانه را با نظم بیشتری انجام دهید.
+        </p>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">
+                    ✓ {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="tasks-section">
+
+        <div class="section-header">
+            <h2>کارهای من</h2>
+            <span class="task-label">فهرست وظایف</span>
+        </div>
+
+        {% if tasks %}
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>شناسه</th>
+                            <th>عنوان</th>
+                            <th>توضیحات</th>
+                            <th>وضعیت</th>
+                            <th>زمان ایجاد</th>
+                            <th>زمان تکمیل</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for task in tasks %}
+                            <tr>
+
+                                <td class="date">
+                                    #{{ task.id }}
+                                </td>
+
+                                <td>
+                                    <span class="task-title {% if task.status == 'completed' %}completed-title{% endif %}">
+                                        {{ task.title }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="description">
+                                        {{ task.description|default:"بدون توضیحات" }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <form method="POST"
+                                          action="{% url 'to_do:toggle_status' task.id %}"
+                                          class="status-form">
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="checkbox"
+                                            class="status-checkbox"
+                                            {% if task.status == 'completed' %}checked{% endif %}
+                                            onchange="this.form.submit()"
+                                        >
+
+                                        {% if task.status == 'completed' %}
+                                            <span class="status-text completed">تکمیل شده</span>
+                                        {% else %}
+                                            <span class="status-text pending">در انتظار</span>
+                                        {% endif %}
+
+                                    </form>
+                                </td>
+
+                                <td class="date">
+                                    {{ task.created_at|date:"Y/m/d H:i" }}
+                                </td>
+
+                                <td class="date">
+                                    {% if task.completed_at %}
+                                        {{ task.completed_at|date:"Y/m/d H:i" }}
+                                    {% else %}
+                                        <span class="empty-date">—</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="actions">
+
+                                        <a href="{% url 'to_do:edit' task.id %}"
+                                           class="action-btn edit-btn">
+                                            ویرایش
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{% url 'to_do:delete' task.id %}"
+                                              onsubmit="return confirm('آیا از حذف این وظیفه اطمینان دارید؟');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="action-btn delete-btn">
+                                                حذف
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>هنوز وظیفه‌ای ثبت نشده است.</h3>
+                <p>برای شروع، اولین وظیفه خود را ثبت کنید.</p>
+                <a href="{% url 'to_do:create' %}" class="empty-btn">
+                    + ثبت اولین وظیفه
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer class="footer">
+        مدیریت ساده‌تر، تمرکز بیشتر.
+    </footer>
+
+</div>
+
+</body>
+</html>
+
+
+

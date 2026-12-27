@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ثبت وظیفه جدید</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 760px;
+        }
+
+        /* Back */
+
+        .back-link {
+            display: inline-block;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 20px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        /* Card */
+
+        .form-card {
+            background: #171717;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Header */
+
+        .card-header {
+            background: #222;
+            border-bottom: 1px solid #333;
+            padding: 38px 40px;
+        }
+
+        .header-icon {
+            width: 52px;
+            height: 52px;
+            border: 1px solid #555;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .card-header h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 2;
+        }
+
+        /* Form */
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .form-intro {
+            margin-bottom: 30px;
+        }
+
+        .form-intro h2 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .form-intro p {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #eee;
+            margin-bottom: 11px;
+        }
+
+        .required {
+            color: #aaa;
+        }
+
+        /* Inputs */
+
+        .form-control {
+            display: block;
+            width: 100%;
+            border: 1px solid #383838;
+            background: #222;
+            border-radius: 7px;
+            padding: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 13px;
+            color: #fff;
+            outline: none;
+            transition: .3s;
+        }
+
+        .form-control::placeholder {
+            color: #777;
+        }
+
+        .form-control:focus {
+            background: #292929;
+            border-color: #aaa;
+            box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 2;
+        }
+
+        .field-hint {
+            color: #777;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        /* Errors */
+
+        .error-message {
+            background: #292929;
+            color: #fff;
+            border-right: 3px solid #aaa;
+            padding: 10px 12px;
+            font-size: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        /* Messages */
+
+        .messages {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            background: #292929;
+            color: #fff;
+            border-right: 3px solid #fff;
+            padding: 13px 15px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        /* Buttons */
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        .submit-btn {
+            flex: 1;
+            background: #fff;
+            color: #111;
+            border: none;
+            padding: 15px;
+            border-radius: 7px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            background: #ccc;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            padding: 15px 25px;
+            border: 1px solid #444;
+            color: #ddd;
+            border-radius: 7px;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .cancel-btn:hover {
+            background: #292929;
+            color: #fff;
+            border-color: #777;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 13px;
+                align-items: flex-start;
+            }
+
+            .card-header {
+                padding: 28px 23px;
+            }
+
+            .card-header h1 {
+                font-size: 21px;
+            }
+
+            .form-content {
+                padding: 27px 22px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <a href="{% url 'to_do:list' %}" class="back-link">
+        ← بازگشت به فهرست وظایف
+    </a>
+
+    <div class="form-card">
+
+        <div class="card-header">
+
+            <div class="header-icon">+</div>
+
+            <h1>ثبت وظیفه جدید</h1>
+
+            <p>
+                وظیفه جدید خود را تعریف کنید و برای انجام آن برنامه‌ریزی کنید.
+            </p>
+
+        </div>
+
+        <div class="form-content">
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message">
+                            ✓ {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-intro">
+                <h2>اطلاعات وظیفه</h2>
+                <p>اطلاعات مورد نیاز را در فیلدهای زیر وارد کنید.</p>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="{{ form.title.id_for_label }}">
+                        عنوان وظیفه <span class="required">*</span>
+                    </label>
+
+                    {{ form.title }}
+
+                    <div class="field-hint">
+                        عنوان کوتاه و مشخصی برای وظیفه انتخاب کنید.
+                    </div>
+
+                    {% for error in form.title.errors %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        توضیحات وظیفه
+                    </label>
+
+                    {{ form.description }}
+
+                    <div class="field-hint">
+                        جزئیات بیشتر مربوط به وظیفه را اینجا بنویسید.
+                    </div>
+
+                    {% for error in form.description.errors %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-btn">
+                        ثبت وظیفه
+                    </button>
+
+                    <a href="{% url 'to_do:list' %}" class="cancel-btn">
+                        انصراف
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        مدیریت ساده‌تر، تمرکز بیشتر.
+    </footer>
+
+</div>
+
+</body>
+</html>
+
