@@ -384,7 +384,32 @@
             .tasks-section {
                 padding: 18px 12px;
             }
-        }
+            /* Priority */
+
+            .priority {
+                display: inline-block;
+                padding: 6px 12px;
+                border-radius: 5px;
+                font-size: 11px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .priority-low {
+                background: #1d3327;
+                color: #75d99b;
+            }
+
+            .priority-medium {
+                background: #3b321d;
+                color: #f0ca69;
+            }
+
+            .priority-high {
+                background: #3b2020;
+                color: #ff8585;
+            }
+                    }
     </style>
 </head>
 
@@ -436,6 +461,7 @@
                         <tr>
                             <th>شناسه</th>
                             <th>عنوان</th>
+                            <th>اولویت</th>
                             <th>توضیحات</th>
                             <th>وضعیت</th>
                             <th>زمان ایجاد</th>
@@ -456,6 +482,17 @@
                                     <span class="task-title {% if task.status == 'completed' %}completed-title{% endif %}">
                                         {{ task.title }}
                                     </span>
+                                </td>
+                                <td>
+                                    {% if task.priority == 'high' %}
+                                        <span class="priority priority-high">زیاد</span>
+                                
+                                    {% elif task.priority == 'medium' %}
+                                        <span class="priority priority-medium">متوسط</span>
+                                
+                                    {% else %}
+                                        <span class="priority priority-low">کم</span>
+                                    {% endif %}
                                 </td>
 
                                 <td>
