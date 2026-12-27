@@ -675,3 +675,70 @@ class TaskDatabaseTests(TestCase):
         self.assertFalse(
             Task.objects.filter(pk=task_id).exists()
         )
+
+class TaskPriorityTests(TestCase):
+
+    def test_default_priority_is_medium(self):
+        """
+        A task created without specifying priority
+        should have Medium priority.
+        """
+
+        response = self.client.post(
+            reverse('to_do:create'),
+            {
+                'title': 'Test Task',
+                'description': 'This is a test task.',
+            }
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        task = Task.objects.get(title='Test Task')
+
+        self.assertEqual(task.priority, 'medium')
+
+    def test_priority_can_be_updated_to_high(self):
+        """
+        A task's priority should be editable
+        and the new value should be saved.
+        """
+
+        task = Task.objects.create(
+            title='Existing Task',
+            description='This is an existing task.',
+            priority='medium'
+        )
+
+        response = self.client.post(
+            reverse('to_do:edit', args=[task.id]),
+            {
+                'title': 'Existing Task',
+                'description': 'This is an existing task.',
+                'priority': 'high',
+            }
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        task.refresh_from_db()
+
+        self.assertEqual(task.priority, 'high')
+
+    def test_task_list_displays_priority(self):
+        """
+        The task list should display the task's priority.
+        """
+
+        Task.objects.create(
+            title='High Priority Task',
+            description='This is a high priority task.',
+            priority='high'
+        )
+
+        response = self.client.get(
+            reverse('to_do:list')
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'High')
