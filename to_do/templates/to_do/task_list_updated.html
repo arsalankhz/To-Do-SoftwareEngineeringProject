@@ -384,6 +384,34 @@
             .tasks-section {
                 padding: 18px 12px;
             }
+            /* Priority */
+
+            .priority-badge {
+                display: inline-block;
+                padding: 6px 12px;
+                border-radius: 5px;
+                font-size: 11px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .priority-high {
+                background: #482020;
+                color: #ff7777;
+                border: 1px solid #713333;
+            }
+
+            .priority-medium {
+                background: #49401f;
+                color: #f5d76e;
+                border: 1px solid #70602b;
+            }
+
+            .priority-low {
+                background: #203d2c;
+                color: #75d99b;
+                border: 1px solid #315e42;
+            }
         }
     </style>
 </head>
@@ -436,6 +464,7 @@
                         <tr>
                             <th>شناسه</th>
                             <th>عنوان</th>
+                            <th>اولویت</th>
                             <th>توضیحات</th>
                             <th>وضعیت</th>
                             <th>زمان ایجاد</th>
@@ -462,6 +491,17 @@
                                     <div class="description">
                                         {{ task.description|default:"بدون توضیحات" }}
                                     </div>
+                                </td>
+                                <td>
+                                    {% if task.priority == 'high' %}
+                                        <span class="priority-badge priority-high">زیاد</span>
+                                
+                                    {% elif task.priority == 'medium' %}
+                                        <span class="priority-badge priority-medium">متوسط</span>
+                                
+                                    {% else %}
+                                        <span class="priority-badge priority-low">کم</span>
+                                    {% endif %}
                                 </td>
 
                                 <td>

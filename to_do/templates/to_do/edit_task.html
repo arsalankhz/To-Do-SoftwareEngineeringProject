@@ -114,6 +114,33 @@
             line-height: 2;
         }
 
+        /* Priority select */
+        .form-select {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            background: #101010;
+            border: 1px solid #383838;
+            border-radius: 7px;
+            color: #fff;
+            padding: 13px 15px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .form-select:focus {
+            border-color: #aaa;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .06);
+        }
+
+        .form-select option {
+            background: #101010;
+            color: #fff;
+        }
+
         .form-control::placeholder {
             color: #666;
         }
@@ -249,6 +276,17 @@
                         </div>
                     {% endfor %}
                     <p class="help-text">در صورت نیاز، جزئیات بیشتری درباره وظیفه وارد کنید.</p>
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.priority.id_for_label }}">اولویت وظیفه</label>
+                    {{ form.priority }}
+                    <p class="help-text">اولویت فعلی وظیفه نمایش داده می‌شود؛ در صورت نیاز آن را تغییر دهید.</p>
+                    {% for error in form.priority.errors %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <div class="actions">

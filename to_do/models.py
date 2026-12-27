@@ -8,6 +8,12 @@ class Task(models.Model):
         ('completed', 'انجام‌شده'),
     ]
 
+    PRIORITY_CHOICES = [
+        ('low', 'Low'),
+        ('medium', 'Medium'),
+        ('high', 'High'),
+    ]
+
     title = models.CharField(
         max_length=200,
         verbose_name='عنوان'
@@ -26,10 +32,18 @@ class Task(models.Model):
         verbose_name='وضعیت'
     )
 
+    priority = models.CharField(
+        max_length=10,
+        choices=PRIORITY_CHOICES,
+        default='medium',
+        verbose_name='اولویت'
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='زمان ایجاد'
     )
+
     completed_at = models.DateTimeField(
         null=True,
         blank=True
