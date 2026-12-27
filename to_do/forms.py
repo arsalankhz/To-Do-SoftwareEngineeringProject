@@ -7,7 +7,7 @@ class TaskForm(forms.ModelForm):
 
     class Meta:
         model = Task
-        fields = ['title', 'description']
+        fields = ['title', 'description', 'priority']
 
         widgets = {
             'title': forms.TextInput(attrs={
@@ -20,7 +20,23 @@ class TaskForm(forms.ModelForm):
                 'placeholder': 'توضیحات وظیفه',
                 'rows': 4,
             }),
+            'priority': forms.Select(attrs={
+                'class': 'form-select',
+            }),
         }
+
+        labels = {
+            'title': 'عنوان وظیفه',
+            'description': 'توضیحات',
+            'priority': 'اولویت وظیفه',
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # اگر اولویت ارسال نشد، مقدار پیش‌فرض medium در نظر گرفته شود.
+        self.fields['priority'].required = False
+        self.fields['priority'].initial = 'medium'
 
     def clean_title(self):
         title = self.cleaned_data.get('title')
@@ -56,3 +72,6 @@ class TaskForm(forms.ModelForm):
                 )
 
         return description
+
+    def clean_priority(self):
+        return self.cleaned_data.get('priority') or 'medium'
